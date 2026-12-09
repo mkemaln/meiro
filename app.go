@@ -187,6 +187,7 @@ type app struct {
 
 	lyricsSource   lyrics.Source
 	lyricsPrefetch task
+	game           gameState
 	collectInfo    func(ctx context.Context, app string) report.Info
 
 	stop         chan struct{}
@@ -240,6 +241,7 @@ func newApp() *app {
 	a.scrobble = newScrobbler()
 	a.playback = newPlayback(audio.NewURLs(resolveAudio(youtube.NewClient(youtube.Options{}), &a.audioAuth, &a.traces)), a.settings.Volume)
 	a.aiFilter = newAIFilter()
+	a.game = newGameAppState(a)
 	a.cacheSongsText = strconv.Itoa(a.settings.CacheSongs)
 	a.run = func(work func()) {
 		go func() {

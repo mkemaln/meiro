@@ -141,6 +141,7 @@ func TestEveryPageLoadsAndDraws(t *testing.T) {
 		want []string
 	}{
 		{"/library", []string{"Library", "Your library lives here"}},
+		{"/game", []string{"Sing the lyrics", "Start game"}},
 		{"/search", []string{"Find your next favourite"}},
 		{"/nowhere", []string{"That page does not exist."}},
 	}

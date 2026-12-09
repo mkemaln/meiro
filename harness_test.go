@@ -18,6 +18,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/elianiva/meiro/internal/artwork"
 	"github.com/elianiva/meiro/internal/audio"
+	gameaudio "github.com/elianiva/meiro/internal/game/audio"
 	"github.com/elianiva/meiro/internal/lyrics"
 	"github.com/elianiva/meiro/internal/proc"
 	"github.com/elianiva/meiro/internal/report"
@@ -367,6 +368,7 @@ func newTestApp(t testing.TB) *app {
 	}
 	a.notifications = func() bool { return true }
 	a.lyricsSource = func(context.Context, lyrics.Query) (lyrics.Result, error) { return lyrics.Result{}, nil }
+	a.game.recorder = gameaudio.Fake{}
 	a.account.newClient = newFakeClient
 	a.account.public = newFakeClient(nil)
 	return a

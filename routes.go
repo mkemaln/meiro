@@ -30,6 +30,7 @@ const (
 	routePlaylist
 	routeArtist
 	routePodcast
+	routeGame
 )
 
 type loader func(ctx context.Context, client *youtube.Client, id string, partial func(*youtube.BrowseResult)) (*youtube.BrowseResult, error)
@@ -109,6 +110,10 @@ func appRoutes() []route {
 		},
 		{
 			id: routeDownloads, empty: emptyMessage{"No downloads yet", "Download songs, albums and playlists to play them offline."}, pattern: "/downloads", title: "Downloads", rail: &railEntry{label: "Downloads", icon: m3.IconDownload, filled: m3.IconDownloadFilled}, heading: heading("Downloads"), nav: routeDownloads, source: "Downloads", appOwned: true,
+		},
+		{
+			id: routeGame, pattern: "/game", title: "Game", rail: &railEntry{label: "Game", icon: m3.IconGame, filled: m3.IconGame}, heading: heading("Singing game"), nav: routeGame, appOwned: true,
+			view: (*app).gamePage, open: (*app).openGame,
 		},
 		{
 			id: routeSettings, pattern: "/settings", title: "Settings", rail: &railEntry{label: "Settings", action: keymap.Settings, icon: m3.IconSettings, filled: m3.IconSettings, footer: true}, heading: heading("Settings"), nav: routeSettings, appOwned: true,
