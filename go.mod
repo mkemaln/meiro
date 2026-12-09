@@ -11,6 +11,7 @@ require (
 	github.com/ebitengine/purego v0.11.3
 	github.com/egoist/mygo v1.0.0-beta.4
 	github.com/fsnotify/fsnotify v1.10.1
+	github.com/gen2brain/wasapi v0.1.1
 	github.com/getsentry/sentry-go v0.50.0
 	github.com/go-macos/objc v0.11.2
 	github.com/godbus/dbus/v5 v5.2.4

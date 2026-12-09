@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "acrcloud",
+    srcs = ["acrcloud.go"],
+    importpath = "github.com/elianiva/meiro/internal/game/recognition/acrcloud",
+    visibility = ["//:__subpackages__"],
+    deps = ["//internal/game/recognition"],
+)
+
+go_test(
+    name = "acrcloud_test",
+    srcs = ["acrcloud_test.go"],
+    embed = [":acrcloud"],
+    deps = ["//internal/game/recognition"],
+)

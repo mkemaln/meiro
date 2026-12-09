@@ -1,0 +1,23 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "audio",
+    srcs = [
+        "audio.go",
+        "capture_other.go",
+        "capture_windows.go",
+        "wav.go",
+    ],
+    importpath = "github.com/elianiva/meiro/internal/game/audio",
+    visibility = ["//:__subpackages__"],
+    deps = select({
+        "@rules_go//go/platform:windows": ["@com_github_gen2brain_wasapi//:wasapi"],
+        "//conditions:default": [],
+    }),
+)
+
+go_test(
+    name = "audio_test",
+    srcs = ["wav_test.go"],
+    embed = [":audio"],
+)

@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "recognition",
+    srcs = ["recognition.go"],
+    importpath = "github.com/elianiva/meiro/internal/game/recognition",
+    visibility = ["//:__subpackages__"],
+)
+
+go_test(
+    name = "recognition_test",
+    srcs = ["recognition_test.go"],
+    embed = [":recognition"],
+)

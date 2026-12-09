@@ -39,6 +39,7 @@ use_repo(
     "com_github_ebitengine_purego",
     "com_github_egoist_mygo",
     "com_github_fsnotify_fsnotify",
+    "com_github_gen2brain_wasapi",
     "com_github_getsentry_sentry_go",
     "com_github_go_macos_objc",
     "com_github_godbus_dbus_v5",

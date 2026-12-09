@@ -1,0 +1,9 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "fake",
+    srcs = ["fake.go"],
+    importpath = "github.com/elianiva/meiro/internal/game/recognition/fake",
+    visibility = ["//:__subpackages__"],
+    deps = ["//internal/game/recognition"],
+)
