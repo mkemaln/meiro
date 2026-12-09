@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Singing game.** A Game page in the navigation rail turns your Mix or radio queue into a singing challenge. Read a lyric excerpt, sing for ten seconds, and get points when the melody is recognised. Pick 10 songs, 20 songs or endless play, with three attempts per song and a score summary at the end. Songs without usable lyrics are skipped.
+
 ## [0.9.1] - 2026-12-08
 
 ### Changed

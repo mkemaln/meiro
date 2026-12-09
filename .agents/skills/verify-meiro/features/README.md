@@ -44,3 +44,4 @@ This directory is the maintained source for verifying what a Meiro user can do. 
 - [Page states](./page-states.md) covers loading, empty, failed and offline pages, and Retry.
 - [Native-only behavior](./native-only.md) lists what no headless proof can show.
 - [AI control](mcp.md) covers setup, local IPC and tool limits.
+- [Singing game](./game.md) covers session setup, lyric excerpts, recording, recognition, retries and the score summary.
